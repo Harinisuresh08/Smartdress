@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fashion Hub — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">Fashion<span>Hub</span></div>
+    </div>
+    <div class="nav-right">
+      <button id="hamburger" class="hamburger">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="bodyshape.html">BodyShape</a>
+        <a href="skintone.html">SkinTone</a>
+        <a href="offers.html">Offers</a>
+        <a href="about.html">About</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html" id="nav-login">Login</a>
+        <a href="#" id="nav-logout" style="display:none">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / Carousel -->
+  <section class="hero">
+    <div class="carousel" id="carousel">
+      <!-- slides inserted by JS -->
+    </div>
+    <div class="carousel-controls">
+      <button id="prev-slide">‹</button>
+      <button id="next-slide">›</button>
+    </div>
+  </section>
+
+  <!-- Category Showcase -->
+  <section class="category-showcase">
+    <h2>Shop by Category</h2>
+    <div class="category-grid" id="category-grid">
+      <!-- categories inserted by JS -->
+    </div>
+  </section>
+
+  <!-- Trending + Offers -->
+  <section class="section-header">
+    <h2>Trending Picks</h2>
+    <div class="filters-inline">
+      <label>Max Price <input type="number" id="home-max-price" placeholder="e.g., 2000" /></label>
+      <button id="home-apply-filter">Apply</button>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="product-grid" id="product-grid">
+      <!-- products inserted by JS -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Fashion Hub • Built with ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

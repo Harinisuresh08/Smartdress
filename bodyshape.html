@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Body Shape Finder</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .quiz-container {
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 30px;
+      background-color: #161616;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255, 78, 205, 0.2);
+    }
+    .quiz-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #CCC;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #ccc;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #1f1f1f;
+      color: #fff;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+    .result {
+      margin-top: 20px;
+      color: purple;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h2>Find Your Body Shape</h2>
+    <form id="bodyShapeForm">
+      <label for="bust">Bust (in inches):</label>
+      <input type="number" id="bust" required>
+
+      <label for="waist">Waist (in inches):</label>
+      <input type="number" id="waist" required>
+
+      <label for="hips">Hips (in inches):</label>
+      <input type="number" id="hips" required>
+
+      <button type="submit" class="btn" style="margin-top: 20px;">Get Shape</button>
+    </form>
+
+    <div class="result" id="shapeResult"></div>
+  </div>
+
+  <script>
+    document.getElementById("bodyShapeForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const bust = parseFloat(document.getElementById("bust").value);
+      const waist = parseFloat(document.getElementById("waist").value);
+      const hips = parseFloat(document.getElementById("hips").value);
+
+      let result = "";
+
+      if (Math.abs(bust - hips) < 2 && waist < bust * 0.75) {
+        result = "Hourglass Shape";
+      } else if (hips > bust + 3 && hips > waist + 5) {
+        result = "Pear Shape";
+      } else if (bust > hips + 3 && bust > waist + 5) {
+        result = "Apple Shape";
+      } else if (Math.abs(bust - hips) < 2 && Math.abs(bust - waist) < 4) {
+        result = "Rectangle Shape";
+      } else {
+        result = "Combination/Undefined Shape";
+      }
+
+      document.getElementById("shapeResult").innerText = "Your body shape: " + result;
+    });
+  </script>
+
+</body>
+</html>

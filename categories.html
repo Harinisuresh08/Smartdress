@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fashion Hub — Categories</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAV (same markup across pages) -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">Fashion<span>Hub</span></div>
+    </div>
+    <div class="nav-right">
+      <button id="hamburger" class="hamburger">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="categories.html" class="active">Categories</a>
+        <a href="offers.html">Offers</a>
+        <a href="about.html">About</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html" id="nav-login">Login</a>
+        <a href="#" id="nav-logout" style="display:none">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>All Categories</h1>
+    <div class="category-grid-large" id="category-grid-large">
+      <!-- filled by JS -->
+    </div>
+
+    <h2 style="margin-top:30px;">Products in Category</h2>
+    <div class="product-grid" id="category-products"></div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Fashion Hub</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

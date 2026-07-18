@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skin Tone Finder</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .quiz-container {
+      max-width: 550px;
+      margin: 60px auto;
+      padding: 30px;
+      background-color: #161616;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255, 78, 205, 0.2);
+    }
+    .quiz-container h2 {
+      text-align: center;
+      color:#CCC;
+      margin-bottom: 20px;
+    }
+    .question {
+      margin-bottom: 25px;
+      color: #ccc;
+    }
+    .question label {
+      display: block;
+      margin-top: 10px;
+    }
+    select {
+      width: 100%;
+      padding: 10px;
+      background: #1f1f1f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+    }
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      color: #8a2be2;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h2>Find Your Skin Tone</h2>
+    <form id="toneForm">
+      <div class="question">
+        <label>What color are the veins on your wrist?</label>
+        <select id="veins">
+          <option value="">Select</option>
+          <option value="green">Green</option>
+          <option value="blue">Blue or purple</option>
+          <option value="both">Hard to tell</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>Which jewelry looks better on you?</label>
+        <select id="jewelry">
+          <option value="">Select</option>
+          <option value="gold">Gold</option>
+          <option value="silver">Silver</option>
+          <option value="both">Both</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>How does your skin react to the sun?</label>
+        <select id="sun">
+          <option value="">Select</option>
+          <option value="burn">Burns easily</option>
+          <option value="tan">Tans easily</option>
+          <option value="both">Both/Balanced</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn">Get Skin Tone</button>
+    </form>
+
+    <div class="result" id="toneResult"></div>
+  </div>
+
+  <script>
+    document.getElementById("toneForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const veins = document.getElementById("veins").value;
+      const jewelry = document.getElementById("jewelry").value;
+      const sun = document.getElementById("sun").value;
+
+      let scoreWarm = 0;
+      let scoreCool = 0;
+
+      if (veins === "green") scoreWarm++;
+      else if (veins === "blue") scoreCool++;
+
+      if (jewelry === "gold") scoreWarm++;
+      else if (jewelry === "silver") scoreCool++;
+
+      if (sun === "tan") scoreWarm++;
+      else if (sun === "burn") scoreCool++;
+
+      let result = "";
+
+      if (scoreWarm > scoreCool) {
+        result = "Your skin tone is likely Warm.";
+      } else if (scoreCool > scoreWarm) {
+        result = "Your skin tone is likely Cool.";
+      } else {
+        result = "Your skin tone may be Neutral.";
+      }
+
+      document.getElementById("toneResult").innerText = result;
+    });
+  </script>
+
+</body>
+</html>
